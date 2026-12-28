@@ -226,7 +226,9 @@ function App() {
     return stored ? JSON.parse(stored) : { name: "Avaz", role: "O'quvchi" };
   });
 
-  const [isSidebarOpen, setIsSidebarOpen] = useState(true);
+  const [isSidebarOpen, setIsSidebarOpen] = useState(
+    () => typeof window !== "undefined" && window.innerWidth >= 1024
+  );
   const [activePage, setActivePage] = useState("landing");
   const [activeCategory, setActiveCategory] = useState("Barchasi");
   const [searchQuery, setSearchQuery] = useState("");
@@ -633,7 +635,7 @@ function App() {
       />
 
       <div
-        className={`transition-all duration-300 ${
+        className={`min-w-0 overflow-x-hidden transition-all duration-300 ${
           isSidebarOpen ? "lg:ml-64" : "lg:ml-20"
         }`}
       >

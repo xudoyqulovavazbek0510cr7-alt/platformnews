@@ -105,7 +105,7 @@ function Home({
       </div>
 
       {!searchQuery.trim() && currentSlide && (
-        <section className="relative rounded-3xl overflow-hidden h-[360px] sm:h-[400px] shadow-md group">
+        <section className="relative rounded-2xl sm:rounded-3xl overflow-hidden h-[300px] sm:h-[380px] lg:h-[420px] shadow-md group">
           <img
             src={currentSlide.image}
             alt={currentSlide.title}
@@ -113,20 +113,20 @@ function Home({
           />
           <div className="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-slate-900/75 to-slate-900/20" />
 
-          <div className="absolute top-5 right-5 px-3.5 py-1.5 rounded-full bg-slate-950/60 backdrop-blur-md text-white text-xs font-bold tracking-wider border border-white/10">
+          <div className="absolute top-4 right-4 sm:top-5 sm:right-5 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-slate-950/60 backdrop-blur-md text-white text-[11px] sm:text-xs font-bold tracking-wider border border-white/10">
             0{slideIndex + 1} / 0{sliderNews.length}
           </div>
 
-          <div className="absolute inset-0 px-6 sm:px-20 py-8 flex flex-col justify-center max-w-3xl space-y-4">
-            <span className="w-fit px-3.5 py-1 rounded-full bg-emerald-500/20 backdrop-blur-md text-emerald-300 text-[11px] font-bold uppercase tracking-widest border border-emerald-400/30">
+          <div className="absolute inset-0 px-5 sm:px-14 lg:px-20 py-6 sm:py-8 flex flex-col justify-center max-w-3xl space-y-3 sm:space-y-4">
+            <span className="w-fit px-3 py-1 rounded-full bg-emerald-500/20 backdrop-blur-md text-emerald-300 text-[10px] sm:text-[11px] font-bold uppercase tracking-widest border border-emerald-400/30">
               {currentSlide.category}
             </span>
 
-            <h1 className="text-2xl sm:text-4xl font-extrabold text-white leading-tight line-clamp-2">
+            <h1 className="text-xl sm:text-3xl lg:text-4xl font-extrabold text-white leading-tight line-clamp-2">
               {currentSlide.title}
             </h1>
 
-            <p className="text-sm sm:text-base text-slate-200/90 line-clamp-2 max-w-xl leading-relaxed">
+            <p className="text-xs sm:text-sm lg:text-base text-slate-200/90 line-clamp-2 max-w-xl leading-relaxed">
               {currentSlide.text}
             </p>
 

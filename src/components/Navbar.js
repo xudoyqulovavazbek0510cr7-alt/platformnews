@@ -39,11 +39,11 @@ function Navbar({
   };
 
   return (
-    <header className="sticky top-0 z-30 h-16 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 px-4 lg:px-6 flex items-center justify-between gap-3">
-      <div className="flex items-center gap-3">
+    <header className="sticky top-0 z-30 h-16 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 px-3 sm:px-4 lg:px-6 flex items-center justify-between gap-2 sm:gap-3">
+      <div className="flex items-center gap-2 sm:gap-3 min-w-0 shrink">
         <button
           onClick={onToggleSidebar}
-          className="lg:hidden w-9 h-9 rounded-full border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+          className="lg:hidden w-9 h-9 rounded-full border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors shrink-0"
           aria-label="Open Sidebar"
         >
           <svg
@@ -63,18 +63,18 @@ function Navbar({
 
         <div
           onClick={() => onNavigate("settings")}
-          className="flex items-center gap-2.5 cursor-pointer"
+          className="flex items-center gap-2 cursor-pointer min-w-0"
         >
-          <div className="w-9 h-9 rounded-full bg-emerald-600 text-white font-bold text-sm flex items-center justify-center shadow-sm shadow-emerald-600/30 uppercase">
-            {userProfile.name.charAt(0)}
+          <div className="w-9 h-9 rounded-full bg-emerald-600 text-white font-bold text-sm flex items-center justify-center shadow-sm shadow-emerald-600/30 uppercase shrink-0">
+            {(userProfile?.name || "A").charAt(0)}
           </div>
-          <span className="hidden sm:inline text-sm font-extrabold tracking-wide text-emerald-700 dark:text-emerald-400 uppercase">
+          <span className="hidden sm:inline max-w-[120px] md:max-w-[160px] xl:max-w-[220px] truncate text-xs lg:text-sm font-extrabold tracking-wide text-emerald-700 dark:text-emerald-400 uppercase">
             {t.hello}, {userProfile.name}
           </span>
         </div>
       </div>
 
-      <div className="flex-1 max-w-md hidden md:block">
+      <div className="flex-1 min-w-[120px] max-w-sm hidden md:block">
         <div className="relative">
           <svg
             className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"
@@ -120,15 +120,15 @@ function Navbar({
         </div>
       </div>
 
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
         <select
           value={lang}
           onChange={(e) => setLang(e.target.value)}
-          className="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500/40 cursor-pointer"
+          className="px-2 sm:px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500/40 cursor-pointer"
         >
-          <option value="uz">UZ O'zbek</option>
-          <option value="ru">RU Русский</option>
-          <option value="en">EN English</option>
+          <option value="uz">UZ</option>
+          <option value="ru">RU</option>
+          <option value="en">EN</option>
         </select>
 
         <button
@@ -168,7 +168,7 @@ function Navbar({
           </button>
 
           {isNotifOpen && (
-            <div className="absolute right-0 mt-2 w-80 sm:w-96 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xl overflow-hidden z-50">
+            <div className="absolute right-0 mt-2 w-[calc(100vw-2rem)] sm:w-96 max-w-sm bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xl overflow-hidden z-50">
               <div className="px-4 py-3 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
                 <span className="text-sm font-extrabold text-slate-900 dark:text-white">
                   {t.notifications || "Bildirishnomalar"}
